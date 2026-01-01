@@ -1,0 +1,32 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
+| Design       : strum_core
+| Device       : xc7z020clg400-1
+| Speed File   : -1
+| Design State : Routed
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-------------------+-------------+------------+------------+---------+------+------+--------+--------+------------+
+|      Instance     |    Module   | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++-------------------+-------------+------------+------------+---------+------+------+--------+--------+------------+
+| strum_core        |       (top) |       6365 |       6311 |      54 |    0 | 8210 |      1 |      2 |         13 |
+|   (strum_core)    |       (top) |          0 |          0 |       0 |    0 |   32 |      0 |      0 |          0 |
+|   chan            | channelizer |       3027 |       3005 |      22 |    0 | 5454 |      1 |      2 |          2 |
+|     (chan)        | channelizer |       2757 |       2735 |      22 |    0 | 5384 |      1 |      2 |          2 |
+|     rot           |      cordic |        270 |        270 |       0 |    0 |   70 |      0 |      0 |          0 |
+|   solver_unit     |      solver |       3314 |       3294 |      20 |    0 | 2695 |      0 |      0 |         11 |
+|     (solver_unit) |      solver |       1987 |       1967 |      20 |    0 | 1921 |      0 |      0 |         11 |
+|     div           |     seq_div |        540 |        540 |       0 |    0 |  436 |      0 |      0 |          0 |
+|     mul           |     seq_mul |        789 |        789 |       0 |    0 |  338 |      0 |      0 |          0 |
++-------------------+-------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining

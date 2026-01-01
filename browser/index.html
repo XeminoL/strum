@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strum</title>
+<meta name="description" content="Strum all six strings once and see how far each one is off. The tuner is a Verilog chip running in your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 3h14M1 6h14M1 9h14M1 12h14' stroke='%23e8a33d' stroke-width='1.4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="strum.css">
+</head>
+<body>
+<header>
+  <h1>Strum</h1>
+  <p>Strum the open strings once. Each string shows how far it is off.</p>
+</header>
+<main>
+  <section id="neck" aria-live="polite"></section>
+  <div id="controls">
+    <button id="listen" type="button">Use microphone</button>
+    <button id="sample" type="button">Play a recorded strum</button>
+    <label>Tuning
+      <select id="tuning">
+        <option value="40,45,50,55,59,64">Standard</option>
+        <option value="38,45,50,55,59,64">Drop D</option>
+        <option value="39,44,49,54,58,63">Half step down</option>
+        <option value="38,45,50,55,57,62">DADGAD</option>
+      </select>
+    </label>
+    <label>A4 <input id="a4" type="number" min="430" max="450" step="1" value="440"> Hz</label>
+  </div>
+  <p id="status">Nothing is listening yet.</p>
+</main>
+<footer>
+  <p>The tuner is a chip written in Verilog. Your browser runs its RTL, compiled with Verilator to WebAssembly, clock cycle by clock cycle. Sound never leaves this page.</p>
+  <p id="load"></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
