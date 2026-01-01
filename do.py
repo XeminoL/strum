@@ -45,7 +45,9 @@ def verilator_env():
 def tables():
     BUILD.mkdir(exist_ok=True)
     sh([CXX, *CXXFLAGS, "-o", BUILD / f"gen_tables{EXE}", "golden/gen_tables.cpp"])
-    sh([BUILD / f"gen_tables{EXE}"], out=ROOT / "rtl" / "tables.vh")
+    vh = ROOT / "rtl" / "tables.vh"
+    sh([BUILD / f"gen_tables{EXE}"], out=vh)
+    vh.write_bytes(vh.read_bytes().replace(b"\r\n", b"\n"))
 
 
 def model():
@@ -119,7 +121,7 @@ def scrub():
     for report in (ROOT / "fpga" / "reports").glob("*.txt"):
         lines = report.read_text().splitlines()
         keep = [l for l in lines if not l.startswith(REPORT_DROP)]
-        report.write_text("\n".join(keep).rstrip())
+        report.write_text("\n".join(keep).rstrip(), newline="\n")
 
 
 def fpga():
